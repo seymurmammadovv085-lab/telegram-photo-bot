@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foto paylaşımı</title>
+</head>
+<body>
+<h2>Foto paylaşımı 📸</h2>
+<p>Kameranı açmaq üçün icazə ver.</p>
+
+<video id="camera" autoplay playsinline
+style="width:100%;max-width:400px"></video>
+
+<br>
+<button id="open">Kameranı aç</button>
+<button id="take">Şəkil çək</button>
+
+<canvas id="photo" style="width:100%;max-width:400px"></canvas>
+
+<p id="status"></p>
+
+<button id="send">Şəkli göndər</button>
+
+<script>
+const video = document.getElementById("camera");
+const canvas = document.getElementById("photo");
+const status = document.getElementById("status");
+let stream = null;
+let photoReady = false;
+
+document.getElementById("open").onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true
+    });
+    video.srcObject = stream;
+    status.textContent = "Kamera açıldı.";
+  } catch (e) {
+    status.textContent = "Kamera icazəsi verilmədi.";
+  }
+};
+
+document.getElementById("take").onclick = () => {
+  if (!stream) return;
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(
+    video, 0, 0, canvas.width, canvas.height
+  );
+  photoReady = true;
+  status.textContent = "Şəkil çəkildi. Göndərməyə hazırsan.";
+};
+
+document.getElementById("send").onclick = () => {
+  if (!photoReady) return;
+  status.textContent = "Şəkil göndərilməsi üçün Telegram bağlantısı qurulmalıdır.";
+};
+</script>
+</body>
+</html>
